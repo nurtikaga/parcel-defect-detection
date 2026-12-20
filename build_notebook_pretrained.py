@@ -34,7 +34,7 @@ Changes compared with the first experiment:
 """),
 code("""
 from collections import Counter
-from IPython.display import Markdown, display
+from IPython.display import Image as NotebookImage, Markdown, display
 
 import pretrained
 from arch_experiment import configure, evaluate_test, predict_image, run_all
@@ -43,7 +43,10 @@ from pretrained import ARCHS, config_record, count_parameters
 from review_data import verify_dataset
 
 # URL of the public commit that already contains the filled test_manifest.csv.
-PUBLIC_TEST_COMMIT = None
+PUBLIC_TEST_COMMIT = (
+    'https://github.com/nurtikaga/parcel-defect-detection/commit/'
+    '1e46a16953ec2108c585caa23dbe8a248eb8c000'
+)
 if PUBLIC_TEST_COMMIT:
     print('Run folder:', configure(PUBLIC_TEST_COMMIT))
 else:
@@ -105,6 +108,14 @@ print('Architecture for the main comparison:', locked['main_arch'])
 """),
 code("""
 show(read_csv(pretrained.RUNS / 'validation_summary.csv'))
+"""),
+md("""
+### Learning curves
+
+Every 25 steps the model is evaluated on val in eval mode without gradients: val loss and recall at the threshold with 5% false alarms. These passes do not change the weights, so the trained model is the same as without them. The curves are a diagnostic only: the number of steps stays fixed at 300 and is not chosen from them. Line = mean over three seeds, band = min to max. Per-step train loss is saved in *_loss.csv, the curve points in *_curve.csv.
+"""),
+code("""
+display(NotebookImage(filename=str(pretrained.RUNS / 'learning_curves.png')))
 """),
 md("""
 ## 4. Personal test set · single run

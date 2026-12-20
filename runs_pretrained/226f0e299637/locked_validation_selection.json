@@ -1,0 +1,116 @@
+{
+  "public_test_commit": "https://github.com/nurtikaga/parcel-defect-detection/commit/1e46a16953ec2108c585caa23dbe8a248eb8c000",
+  "locked_utc": "2026-12-20T20:28:43+00:00",
+  "rules": {
+    "threshold": "per seed: the 6th highest score among 100 intact validation photos; damaged if score is strictly above",
+    "best_synthetic": "per architecture: higher mean validation recall of sdxl_50 and sdxl_75; ties favor sdxl_50",
+    "classical_control": "same number of added images as the chosen SDXL mix, same steps",
+    "main_arch": "highest mean validation recall of the real_0 baseline; ties follow the order in ARCHS",
+    "main_comparison": "best SDXL mix minus real_0 on the main architecture, paired bootstrap over damaged test boxes"
+  },
+  "seeds": [
+    5113,
+    5114,
+    5115
+  ],
+  "steps": 300,
+  "archs": {
+    "resnet18": {
+      "best_synthetic": "sdxl_50",
+      "classical_control": "classical_50",
+      "val_recall_mean": {
+        "real_0": 0.646667,
+        "sdxl_50": 0.793333,
+        "sdxl_75": 0.68,
+        "classical_50": 0.766667
+      },
+      "thresholds": {
+        "real_0": {
+          "5113": 0.6548415422439575,
+          "5114": 0.16730859875679016,
+          "5115": 0.7088258266448975
+        },
+        "sdxl_50": {
+          "5113": 0.593601644039154,
+          "5114": 0.48080629110336304,
+          "5115": 0.4733349084854126
+        },
+        "sdxl_75": {
+          "5113": 0.8201800584793091,
+          "5114": 0.7161704301834106,
+          "5115": 0.9239581823348999
+        },
+        "classical_50": {
+          "5113": 0.564581573009491,
+          "5114": 0.13844548165798187,
+          "5115": 0.6742957234382629
+        }
+      }
+    },
+    "efficientnet_b0": {
+      "best_synthetic": "sdxl_50",
+      "classical_control": "classical_50",
+      "val_recall_mean": {
+        "real_0": 0.66,
+        "sdxl_50": 0.786667,
+        "sdxl_75": 0.786667,
+        "classical_50": 0.773333
+      },
+      "thresholds": {
+        "real_0": {
+          "5113": 0.9213960766792297,
+          "5114": 0.9665303826332092,
+          "5115": 0.9562186598777771
+        },
+        "sdxl_50": {
+          "5113": 0.6831988096237183,
+          "5114": 0.9296547174453735,
+          "5115": 0.9046181440353394
+        },
+        "sdxl_75": {
+          "5113": 0.9080776572227478,
+          "5114": 0.8724051117897034,
+          "5115": 0.908392608165741
+        },
+        "classical_50": {
+          "5113": 0.8609169721603394,
+          "5114": 0.8629167675971985,
+          "5115": 0.871119499206543
+        }
+      }
+    },
+    "vit_tiny": {
+      "best_synthetic": "sdxl_50",
+      "classical_control": "classical_50",
+      "val_recall_mean": {
+        "real_0": 0.706667,
+        "sdxl_50": 0.813333,
+        "sdxl_75": 0.626667,
+        "classical_50": 0.773333
+      },
+      "thresholds": {
+        "real_0": {
+          "5113": 0.7670093774795532,
+          "5114": 0.7944860458374023,
+          "5115": 0.1653720736503601
+        },
+        "sdxl_50": {
+          "5113": 0.8221984505653381,
+          "5114": 0.9550793170928955,
+          "5115": 0.6516162753105164
+        },
+        "sdxl_75": {
+          "5113": 0.596869170665741,
+          "5114": 0.9958504438400269,
+          "5115": 0.8634129762649536
+        },
+        "classical_50": {
+          "5113": 0.7406916618347168,
+          "5114": 0.7420014142990112,
+          "5115": 0.36068040132522583
+        }
+      }
+    }
+  },
+  "main_arch": "vit_tiny"
+}

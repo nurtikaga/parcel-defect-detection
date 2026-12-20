@@ -1,4 +1,6 @@
 __pycache__/
+.ipynb_checkpoints/
+anaconda_projects/
 review/candidates/
 review/*.jpg
 # Draft runs before the frozen test commit are not part of the record.

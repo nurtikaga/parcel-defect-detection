@@ -1,0 +1,33 @@
+{
+  "python": "3.12.16",
+  "torch": "2.7.1+cu126",
+  "torchvision": "0.22.1+cu126",
+  "timm": "1.0.32",
+  "numpy": "2.5.5",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "cuda": "12.6",
+  "seeds": [
+    5113,
+    5114,
+    5115
+  ],
+  "steps": 300,
+  "batch_size": 16,
+  "image_size": 224,
+  "resize": "letterbox",
+  "optimizer": "AdamW",
+  "lr_backbone": 0.0001,
+  "lr_head": 0.001,
+  "weight_decay": 0.01,
+  "loss": "BCEWithLogitsLoss",
+  "vit_name": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+  "eval_every": 25,
+  "weights": {
+    "resnet18": "torchvision ResNet18_Weights.IMAGENET1K_V1",
+    "efficientnet_b0": "torchvision EfficientNet_B0_Weights.IMAGENET1K_V1",
+    "vit_tiny": "timm vit_tiny_patch16_224.augreg_in21k_ft_in1k"
+  },
+  "manifest_sha256": "50c5d33baa3f4a06de9eb072bd43f27e166e7ea894f2f8cee9a68450fdd65ff5",
+  "train_and_val_images_sha256": "12538275df5c05512b84b4ef9fdd0e4dec4879703ac3fbe85c0e2d41f40d7469"
+}

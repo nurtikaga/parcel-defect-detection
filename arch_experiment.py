@@ -79,7 +79,42 @@ def run_all(archs=ARCHS):
     selection["main_arch"] = max(archs, key=lambda a: selection["archs"][a]["val_recall_mean"]["real_0"])
     write_csv(runs / "validation_summary.csv", table)
     (runs / "locked_validation_selection.json").write_text(json.dumps(selection, indent=2), encoding="utf-8")
+    plot_curves({arch: list(results) for arch, results in all_results.items()})
     return all_results, selection
+
+
+def plot_curves(conditions_by_arch, path=None):
+    """Learning curves: mean over seeds, band = min..max. Diagnostic only, the step count is fixed."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    runs = pretrained.RUNS
+    colors = {"real_0": "#1f4e79", "sdxl_50": "#2e8b57", "sdxl_75": "#d98c1f"}
+    fig, axes = plt.subplots(len(conditions_by_arch), 3, figsize=(15, 3.6 * len(conditions_by_arch)), squeeze=False)
+    panels = (("train_loss", "train loss (mean of last 25 steps)"), ("val_loss", "val loss"),
+              ("val_recall", "val recall at 5% FPR"))
+    for row, (arch, names) in enumerate(conditions_by_arch.items()):
+        for name in names:
+            curves = [read_csv(runs / arch / f"{name}_{seed}_curve.csv") for seed in SEEDS]
+            steps = [int(r["step"]) for r in curves[0]]
+            for col, (key, title) in enumerate(panels):
+                first = 1 if key == "train_loss" else 0  # No train loss before the first step.
+                values = np.array([[float(r[key]) for r in c[first:]] for c in curves])
+                ax = axes[row][col]
+                color = colors.get(name, "#8b1e3f")
+                ax.plot(steps[first:], values.mean(axis=0), color=color, label=name)
+                ax.fill_between(steps[first:], values.min(axis=0), values.max(axis=0), color=color, alpha=.15)
+                ax.set_title(f"{arch} · {title}", fontsize=10)
+                ax.set_xlabel("step")
+                ax.grid(alpha=.3)
+        axes[row][0].legend(fontsize=8)
+    fig.suptitle(f"Learning curves · mean over seeds {', '.join(map(str, SEEDS))}, band = min–max", fontsize=12)
+    fig.tight_layout()
+    path = path or runs / "learning_curves.png"
+    fig.savefig(path, dpi=110)
+    plt.close(fig)
+    return path
 
 
 def load_test(manifest):

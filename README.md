@@ -80,6 +80,8 @@ For the final run, set the published commit of the personal test set in the firs
 
 The small CNN trained from scratch reached about 20% recall on val, and the spread between seeds was larger than the difference between mixes. The same plan is therefore repeated with ResNet-18, EfficientNet-B0 (ImageNet weights from torchvision) and ViT-Tiny (timm vit_tiny_patch16_224.augreg_in21k_ft_in1k). The whole network is fine-tuned: AdamW, lr 1e-4 for the network and 1e-3 for the new head, 300 steps, a batch of 8 intact + 8 damaged, a 224×224 input letterboxed without stretching. The code is in pretrained.py and arch_experiment.py; the notebook is DSSC5113_Option_B_Pretrained.ipynb.
 
+Every 25 steps each run is evaluated on val in eval mode without gradients (val loss and recall at 5% FPR). These passes do not change the trained weights; this was checked by training with and without them and comparing the weights bit by bit. Per-step train loss is saved in `<condition>_<seed>_loss.csv`, curve points in `<condition>_<seed>_curve.csv`, and the plot in learning_curves.png. The curves are a diagnostic: the step count is fixed in advance and is not chosen from the test set.
+
 The selection rules are locked before the test in locked_validation_selection.json:
 - The best mix for each architecture is chosen by mean val recall. Ties go to 50%.
 - The classical control gets as many added images as the best mix.

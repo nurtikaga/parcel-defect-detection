@@ -33,6 +33,7 @@ ARCHS = ("resnet18", "efficientnet_b0", "vit_tiny")
 VIT_NAME = "vit_tiny_patch16_224.augreg_in21k_ft_in1k"
 STEPS = 300
 BATCH_PER_CLASS = 8
+EVAL_EVERY = 25  # Learning-curve resolution in steps.
 IMAGE_SIZE = 224
 LR_BACKBONE = 1e-4
 LR_HEAD = 1e-3
@@ -132,7 +133,7 @@ def config_record():
         "cuda": torch.version.cuda, "seeds": SEEDS, "steps": STEPS, "batch_size": 2 * BATCH_PER_CLASS,
         "image_size": IMAGE_SIZE, "resize": "letterbox", "optimizer": "AdamW",
         "lr_backbone": LR_BACKBONE, "lr_head": LR_HEAD, "weight_decay": WEIGHT_DECAY,
-        "loss": "BCEWithLogitsLoss", "vit_name": VIT_NAME,
+        "loss": "BCEWithLogitsLoss", "vit_name": VIT_NAME, "eval_every": EVAL_EVERY,
         "weights": {"resnet18": "torchvision ResNet18_Weights.IMAGENET1K_V1",
                     "efficientnet_b0": "torchvision EfficientNet_B0_Weights.IMAGENET1K_V1",
                     "vit_tiny": f"timm {VIT_NAME}"},
@@ -150,7 +151,25 @@ def add_to_log(row):
         writer.writerow(row)
 
 
-def train(arch, negatives, positives, seed):
+@torch.inference_mode()
+def validation_point(model, values, rows, arch):
+    """Val loss and recall at the 5% false-alarm threshold. Diagnostic only: steps stay fixed."""
+    model.eval()
+    logits = torch.cat([model(normalized(x, arch)).squeeze(1).cpu() for x in values.split(32)])
+    model.train()
+    target = torch.tensor([float(r.label) for r in rows])
+    loss = nn.functional.binary_cross_entropy_with_logits(logits, target).item()
+    probability = logits.sigmoid().numpy()
+    recall = metrics(rows, probability, validation_threshold(rows, probability))["recall"]
+    return loss, recall
+
+
+def train(arch, negatives, positives, seed, val_values=None, val_rows=None):
+    """Fixed-step fine-tuning. With val data, also returns a learning curve.
+
+    Validation passes run in eval mode without gradients. They do not update weights,
+    BatchNorm statistics or any random generator, so the trained model is the same with or without them.
+    """
     seed_everything(seed)
     torch.use_deterministic_algorithms(True, warn_only=True)
     model, head = build(arch, pretrained=True)
@@ -165,9 +184,17 @@ def train(arch, negatives, positives, seed):
     sampler_n = torch.Generator().manual_seed(seed)
     sampler_p = torch.Generator().manual_seed(seed + 100000)
     target = torch.cat((torch.zeros(BATCH_PER_CLASS), torch.ones(BATCH_PER_CLASS))).to(DEVICE)
-    losses = []
+    losses, curve = [], []
     model.train()
-    for _ in range(STEPS):
+
+    def checkpoint(step):
+        if val_values is not None:
+            val_loss, val_recall = validation_point(model, val_values, val_rows, arch)
+            curve.append(dict(step=step, train_loss=round(float(np.mean(losses[-EVAL_EVERY:])), 5) if losses else "",
+                              val_loss=round(val_loss, 5), val_recall=round(val_recall, 5)))
+
+    checkpoint(0)
+    for step in range(1, STEPS + 1):
         a = torch.randint(len(negatives), (BATCH_PER_CLASS,), generator=sampler_n)
         b = torch.randint(len(positives), (BATCH_PER_CLASS,), generator=sampler_p)
         batch = torch.cat((negatives[a], positives[b]))
@@ -176,7 +203,9 @@ def train(arch, negatives, positives, seed):
         loss.backward()
         optimizer.step()
         losses.append(loss.item())
-    return model, losses
+        if step % EVAL_EVERY == 0 or step == STEPS:
+            checkpoint(step)
+    return model, losses, curve
 
 
 def run_condition(arch, name, extra=(), seed_list=SEEDS):
@@ -212,10 +241,12 @@ def run_condition(arch, name, extra=(), seed_list=SEEDS):
         log = dict(arch=arch, condition=name, seed=seed, steps=STEPS, n_intact=len(intact),
                    n_real_damage=len(damaged), n_extra_damage=len(extra))
         try:
-            model, losses = train(arch, negatives, positives, seed)
+            model, losses, curve = train(arch, negatives, positives, seed, validation, val)
             pred = scores(model, validation, arch)
             cutoff = validation_threshold(val, pred)
             torch.save(model.state_dict(), prefix.with_suffix(".pt"))
+            write_csv(folder / f"{name}_{seed}_curve.csv", curve)
+            write_csv(folder / f"{name}_{seed}_loss.csv", [dict(step=i, train_loss=f"{v:.6g}") for i, v in enumerate(losses, 1)])
             report = dict(**log, **metrics(val, pred, cutoff), signature=signature,
                           final_loss=round(float(np.mean(losses[-20:])), 5),
                           weights_sha256=sha256(prefix.with_suffix(".pt").read_bytes()).hexdigest(),
