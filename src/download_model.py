@@ -1,7 +1,7 @@
 from pathlib import Path
 from huggingface_hub import snapshot_download
 
-root = Path(__file__).resolve().parent.parent
+root = Path(__file__).resolve().parent.parent.parent  # Folder above the repository; this file is in src/.
 base = root / ".dssc5113-model-cache"
 model = "diffusers/stable-diffusion-xl-1.0-inpainting-0.1"
 patterns = ["model_index.json", "*/config.json", "scheduler/*.json", "tokenizer*/*.json", "tokenizer*/*.txt", "*/*.fp16.safetensors"]

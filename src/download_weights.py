@@ -1,9 +1,10 @@
 """Download the 36 fine-tuned classifiers from the GitHub release and verify every file.
 
-    python download_weights.py            # download, extract, verify
-    python download_weights.py --verify   # only check files that are already in place
+    python src/download_weights.py            # download, extract, verify
+    python src/download_weights.py --verify   # only check files that are already in place
 
-Each run's JSON in runs_pretrained/<run>/<arch>/ stores weights_sha256; every extracted .pt is checked against it.
+Each run's JSON in results/02_pretrained_226f0e299637/<arch>/ stores weights_sha256;
+every extracted .pt is checked against it.
 """
 import argparse
 from hashlib import sha256
@@ -14,8 +15,8 @@ import tempfile
 import urllib.request
 import zipfile
 
-ROOT = Path(__file__).resolve().parent
-RUN = ROOT / "runs_pretrained" / "226f0e299637"
+ROOT = Path(__file__).resolve().parent.parent  # Repository root; this file is in src/.
+RUN = ROOT / "results" / "02_pretrained_226f0e299637"
 URL = ("https://github.com/nurtikaga/parcel-defect-detection/releases/download/"
        "Trained_weights/weights_226f0e299637.zip")
 ZIP_SHA256 = "360926d7a67eec90854b2aeba8092964a8f255dd3a7644f988544588fa49ae7d"

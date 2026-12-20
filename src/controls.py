@@ -10,8 +10,8 @@ from classifier import DATA, ROOT, Example, image_rgb, read_csv, real_data, writ
 from inpaint import Job, make_mask, site_data
 from review_data import examples
 
-REGIONS = json.loads((ROOT/"regions.json").read_text(encoding="utf8"))["defect_regions"]
-GENERATED = ROOT/"generated"
+REGIONS = json.loads((ROOT/"data"/"annotations"/"regions.json").read_text(encoding="utf8"))["defect_regions"]
+GENERATED = ROOT/"data"/"synthetic"
 
 
 def path_name(example):

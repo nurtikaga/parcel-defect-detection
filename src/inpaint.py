@@ -20,7 +20,7 @@ FALLBACK = "stable-diffusion-v1-5/stable-diffusion-inpainting"
 FALLBACK_REVISION = "8a4288a"
 CACHE = ROOT.parent / ".dssc5113-model-cache"
 CANDIDATES = ROOT / "review" / "candidates"
-FACES = ROOT / "faces.csv"
+FACES = ROOT / "data" / "annotations" / "faces.csv"
 FIXED_PREFIX = "An unretouched photograph of the same brown corrugated cardboard shipping box. "
 FIXED_SUFFIX = " Match the existing camera angle, material, cardboard grain, exposure and scene lighting."
 NEGATIVE = "CGI, illustration, sticker, added writing, new barcode, extra object, duplicate box, different background, blur, low detail, glowing edges, rectangular patch, packing foam"
@@ -207,7 +207,7 @@ def get_pipeline(model=MODEL):
 def render(job, pipe, revision, output_folder=CANDIDATES, model=MODEL, recipe=None):
     base = image_rgb(DATA / job.base_file)
     if recipe:
-        with Image.open(ROOT/"generated"/"sdxl"/recipe["mask"]) as saved_mask:
+        with Image.open(ROOT/"data"/"synthetic"/"sdxl"/recipe["mask"]) as saved_mask:
             mask = saved_mask.convert("L")
     else:
         mask = make_mask(job,base.size)

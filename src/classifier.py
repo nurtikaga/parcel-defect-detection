@@ -16,9 +16,9 @@ import torch
 from torch import nn
 import torchvision
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent  # Repository root; this file is in src/.
 DATA = ROOT / "data"
-RUNS = ROOT / "results"
+RUNS = ROOT / "results" / "01_small_cnn"
 SEEDS = (5113, 5114, 5115)
 STEPS = 150
 BATCH_PER_CLASS = 8
@@ -165,6 +165,16 @@ def add_to_log(row):
         writer.writerow(row)
 
 
+def refuse_to_overwrite(folder, name, seed_list, signature):
+    """Saved runs are evidence. Reuse them only with an identical signature; never retrain over them."""
+    stale = [seed for seed in seed_list if (folder / f"{name}_{seed}.json").exists()
+             and json.loads((folder / f"{name}_{seed}.json").read_text(encoding="utf-8")).get("signature") != signature]
+    if stale:
+        raise RuntimeError(
+            f"{folder.name}/{name} seeds {stale}: the saved runs have a different signature (code, config, data or "
+            "initial weights changed). They are kept unchanged. Train into a new folder to reproduce them.")
+
+
 def run_condition(name, extra=(), seed_list=SEEDS):
     samples = real_data()
     train, val = samples["train"], samples["val"]
@@ -175,6 +185,7 @@ def run_condition(name, extra=(), seed_list=SEEDS):
     config = config_record()
     signature_data = {"config": config, "extra": images_digest(extra), "code": sha256(Path(__file__).read_bytes()).hexdigest()}
     signature = sha256(json.dumps(signature_data, sort_keys=True).encode()).hexdigest()
+    refuse_to_overwrite(RUNS, name, seed_list, signature)
     (RUNS / "config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     negatives = encode(intact)
     positives = encode(damaged + extra)

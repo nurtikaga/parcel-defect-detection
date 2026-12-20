@@ -1,12 +1,12 @@
 __pycache__/
 .ipynb_checkpoints/
 anaconda_projects/
-review/candidates/
-review/*.jpg
-# Draft runs before the frozen test commit are not part of the record.
-runs_pretrained/dev/
-# Pretrained weights are 16–45 MB each (about 1 GB in total). Publish them as a release archive;
-# every run JSON stores weights_sha256 for verification.
-runs_pretrained/**/*.pt
-# Release archive of those weights (uploaded to GitHub Releases, not committed).
+# Local working folder for reviewing SDXL candidates; the decisions are in data/annotations/review_decisions.csv.
+review/
+# Draft runs without the frozen test commit are not part of the record.
+results/dev/
+# Pretrained weights are 16–45 MB each (953 MB in total). They are published as a GitHub release archive;
+# every run JSON stores weights_sha256 for verification (src/download_weights.py).
+results/02_pretrained_*/**/*.pt
+# Release archive of those weights.
 weights_*.zip

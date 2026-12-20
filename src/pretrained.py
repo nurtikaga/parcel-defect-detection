@@ -26,7 +26,7 @@ from torchvision import models
 
 from classifier import (
     DATA, DEVICE, ROOT, SEEDS, TYPES, Example, image_rgb, images_digest, metrics,
-    real_data, seed_everything, validation_threshold, write_csv,
+    real_data, refuse_to_overwrite, seed_everything, validation_threshold, write_csv,
 )
 
 ARCHS = ("resnet18", "efficientnet_b0", "vit_tiny")
@@ -41,7 +41,7 @@ WEIGHT_DECAY = 0.01
 PAD_RGB = (124, 116, 104)  # ImageNet mean colour, used for letterbox borders.
 IMAGENET = ((0.485, 0.456, 0.406), (0.229, 0.224, 0.225))
 NORM = {"resnet18": IMAGENET, "efficientnet_b0": IMAGENET, "vit_tiny": ((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))}
-RUNS = ROOT / "runs_pretrained" / "dev"
+RUNS = ROOT / "results" / "dev"  # Draft folder; arch_experiment.configure() selects the real one.
 
 
 def build(arch, pretrained=True):
@@ -219,11 +219,12 @@ def run_condition(arch, name, extra=(), seed_list=SEEDS):
     folder = RUNS / arch
     folder.mkdir(parents=True, exist_ok=True)
     config = config_record()
-    (RUNS / "config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     signature = sha256(json.dumps({
         "arch": arch, "config": config, "init": initial_weights_sha256(arch), "extra": images_digest(extra),
         "code": sha256(Path(__file__).read_bytes()).hexdigest(),
     }, sort_keys=True).encode()).hexdigest()
+    refuse_to_overwrite(folder, name, seed_list, signature)
+    (RUNS / "config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     negatives = encode(intact)
     positives = encode(damaged + extra)
     validation = encode(val)

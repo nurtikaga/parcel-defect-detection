@@ -1,13 +1,13 @@
 """Check test_manifest.csv before the public commit. Standard library only.
 
-Usage: python check_test_manifest.py [path_to_manifest]
+Usage: python src/check_test_manifest.py [path_to_manifest]
 """
 from collections import Counter, defaultdict
 from pathlib import Path
 import csv
 import sys
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent  # Repository root; this file is in src/.
 TEST = ROOT / "data" / "test"
 TYPES = ("dent", "tear", "wet_stain", "crushed_corner")  # Same as classifier.TYPES.
 HEADER = ["file", "label", "defect_type", "box_id"]

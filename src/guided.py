@@ -15,7 +15,7 @@ from inpaint import (
     CANDIDATES, DESCRIPTION, MODEL, NEGATIVE, TYPE_CODE, Job, get_pipeline, make_mask, site_data, square_crop,
 )
 
-REGIONS=json.loads((ROOT/"regions.json").read_text(encoding="utf-8-sig"))["defect_regions"]
+REGIONS=json.loads((ROOT/"data"/"annotations"/"regions.json").read_text(encoding="utf-8-sig"))["defect_regions"]
 FACE_DONORS={
     "dent":(2,4,6,7,8,9,10,11,12,13),
     "tear":(1,2,3,5,6,7,8,9,10,12,13),
@@ -322,7 +322,7 @@ def harmonize_border(decoded, original, window):
 def render_guided(job,pipe,revision,model,output_folder=CANDIDATES,recipe=None):
     base=image_rgb(DATA/job.base_file)
     if recipe:
-        with Image.open(ROOT/"generated"/"sdxl"/recipe["mask"]) as f:
+        with Image.open(ROOT/"data"/"synthetic"/"sdxl"/recipe["mask"]) as f:
             mask=f.convert("L")
     else:
         trace=Job(job.name,job.defect_type,job.base_file,job.source,job.box_quad,job.geometry_seed,

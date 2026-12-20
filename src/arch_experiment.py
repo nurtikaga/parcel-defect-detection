@@ -33,14 +33,18 @@ RULES = {
 PUBLIC_TEST_COMMIT = None
 
 
-def configure(commit_url):
-    """Send all training output to a folder tied to the public commit of the frozen test set."""
+def configure(commit_url, runs_dir=None):
+    """Send all training output to a folder tied to the public commit of the frozen test set.
+
+    The reported run is results/02_pretrained_226f0e299637. Pass runs_dir to retrain into another folder.
+    """
     global PUBLIC_TEST_COMMIT
     commit_url = str(commit_url).strip()
     if not commit_url.startswith("https://") or "/commit/" not in commit_url:
         raise ValueError("Set the public GitHub commit URL that contains the frozen test_manifest.csv.")
     PUBLIC_TEST_COMMIT = commit_url
-    pretrained.RUNS = ROOT / "runs_pretrained" / sha256(commit_url.encode()).hexdigest()[:12]
+    tag = sha256(commit_url.encode()).hexdigest()[:12]
+    pretrained.RUNS = Path(runs_dir).resolve() if runs_dir else ROOT / "results" / f"02_pretrained_{tag}"
     pretrained.RUNS.mkdir(parents=True, exist_ok=True)
     return pretrained.RUNS
 
@@ -121,7 +125,7 @@ def load_test(manifest):
     manifest = Path(manifest)
     problems, rows = check_manifest(manifest)
     if problems:
-        raise ValueError(f"{len(problems)} problems in {manifest.name}; run check_test_manifest.py. First: {problems[0]}")
+        raise ValueError(f"{len(problems)} problems in {manifest.name}; run src/check_test_manifest.py. First: {problems[0]}")
     test = [Example(TEST_ROOT / r["file"], int(r["label"] == "damaged"), r["defect_type"], r["box_id"]) for r in rows]
     known = {sha256(x.path.read_bytes()).digest() for split in real_data().values() for x in split}
     found = {sha256(x.path.read_bytes()).digest() for x in test}
@@ -202,8 +206,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--commit", required=True, help="public commit URL with the frozen test_manifest.csv")
     parser.add_argument("--test", type=Path, help="evaluate the frozen models on this manifest (once)")
+    parser.add_argument("--runs", type=Path, help="output folder for a retraining run (default: the reported run)")
     args = parser.parse_args()
-    configure(args.commit)
+    configure(args.commit, args.runs)
     if args.test:
         print(json.dumps(evaluate_test(args.test, args.commit), indent=2))
     else:

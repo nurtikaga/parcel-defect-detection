@@ -21,21 +21,49 @@ Paired difference **+13.5 pp, 95% CI [+5.8, +21.2]** over 17 damaged boxes. The 
 
 At 75% synthetic data, recall drops below the 50% mix for all three architectures and below the baseline for ViT-Tiny and EfficientNet-B0 (full table below). SDXL defects beat classical augmentation of the same size for ResNet-18 and EfficientNet-B0, but for ViT-Tiny the difference is +5.3 pp with a 95% CI of [−3.6, +13.5], which includes zero.
 
-## Repository map
+## Repository structure
+
+```
+├── README.md
+├── requirements.txt                 pinned versions
+├── test_manifest.csv                manual labels of the personal test set (frozen in 1e46a16)
+├── data/
+│   ├── test/                        personal test set: 127 phone photos with EXIF (frozen in 0e7423b)
+│   ├── train/  val/                 public Roboflow images, 150 + 150
+│   ├── manifest.csv                 train/val labels, defect types, group IDs, sources
+│   ├── SOURCE_ATTRIBUTION.md        sources, licence, labeling rules
+│   ├── synthetic/sdxl/              150 SDXL defects (training only), masks, manifest with recipes
+│   ├── synthetic/classical_50/      classical augmentation control
+│   └── annotations/                 faces.csv, regions.json, review_decisions.csv (generation inputs and selection)
+├── src/
+│   ├── pretrained.py                models, letterbox input, fine-tuning, learning curves
+│   ├── arch_experiment.py           experiment 2: run plan, locked selection, single test evaluation
+│   ├── classifier.py  experiment.py experiment 1 and shared helpers (data checks, threshold, metrics, bootstrap)
+│   ├── inpaint.py  guided.py  review_data.py  download_model.py   SDXL generation, selection, regeneration
+│   ├── controls.py                  classical augmentation control
+│   ├── figures.py                   figures of experiment 1
+│   ├── check_test_manifest.py       validation of test_manifest.csv
+│   ├── predict.py                   one-command inference demo
+│   ├── download_weights.py          downloads and verifies the trained weights
+│   └── analyze_test.py              recomputes every test number from the saved predictions
+├── notebooks/
+│   ├── 01_small_cnn.ipynb           experiment 1, executed
+│   └── 02_pretrained.ipynb          experiment 2, executed: training logs, val tables, curves, test, demo
+└── results/
+    ├── 01_small_cnn/                experiment 1: per-run JSON/CSV, weights, log, figures
+    └── 02_pretrained_226f0e299637/  experiment 2: config, log, locked selection, curves, per-run files, test/
+```
 
 | Required item | Where |
 |---|---|
-| Code | `pretrained.py` (models, training), `arch_experiment.py` (plan, selection, test evaluation), `classifier.py` + `experiment.py` (experiment 1 and shared helpers), `inpaint.py`, `guided.py`, `review_data.py` (SDXL generation and selection), `controls.py` (classical augmentation) |
-| Configs | `runs_pretrained/226f0e299637/config.json`, `results/config.json`, locked choices in `runs_pretrained/226f0e299637/locked_validation_selection.json` |
+| Code | `src/` |
+| Configs | `results/02_pretrained_226f0e299637/config.json`, `results/01_small_cnn/config.json`, locked choices in `results/02_pretrained_226f0e299637/locked_validation_selection.json` |
 | Pinned requirements | `requirements.txt` |
-| Experiment log | `runs_pretrained/226f0e299637/experiment_log.csv` (36 runs), `results/experiment_log.csv` (12 runs), `results/generation_log.csv` (SDXL batches) |
-| Saved test-set predictions | `runs_pretrained/226f0e299637/test/predictions.csv` (127 photos × 36 models), `summary.csv`, `paired_bootstrap.json`, `fpr_by_box_group.csv` |
-| Own test set | `data/test/` (127 photos, original EXIF) and `test_manifest.csv` |
-| Trained weights | [GitHub release weights-226f0e299637](https://github.com/nurtikaga/parcel-defect-detection/releases/tag/Trained_weights) (`weights_226f0e299637.zip`, 953 MB), fetched and checked by `download_weights.py`; experiment-1 weights are in `results/*.pt` |
-| Inference demo | `python predict.py <photo>` or the last cell of `DSSC5113_Option_B_Pretrained.ipynb` |
-| Notebooks | `DSSC5113_Option_B_Pretrained.ipynb` (experiment 2, executed, with test), `DSSC5113_Option_B_Diffusion.ipynb` (experiment 1) |
-
-Other folders: `data/train`, `data/val` and `data/manifest.csv` (public training data, see `data/SOURCE_ATTRIBUTION.md`); `generated/sdxl` (150 synthetic defects with masks and recipes); `generated/classical_50` (classical control); `review/decisions.csv` (visual selection of synthetic candidates); `faces.csv`, `regions.json` (annotations used for generation).
+| Experiment log | `results/02_pretrained_226f0e299637/experiment_log.csv` (36 runs), `results/01_small_cnn/experiment_log.csv` (12 runs), `results/01_small_cnn/generation_log.csv` (SDXL batches) |
+| Saved test-set predictions | `results/02_pretrained_226f0e299637/test/`: `predictions.csv` (127 photos × 36 models), `summary.csv`, `paired_bootstrap.json`, `fpr_by_box_group.csv` |
+| Own test set | `data/test/` and `test_manifest.csv` |
+| Trained weights | [GitHub release](https://github.com/nurtikaga/parcel-defect-detection/releases/tag/Trained_weights) (`weights_226f0e299637.zip`, 953 MB), fetched and checked by `src/download_weights.py`; experiment-1 weights are in `results/01_small_cnn/*.pt` |
+| Inference demo | `python src/predict.py <photo>` or the last cell of `notebooks/02_pretrained.ipynb` |
 
 ## Quick start
 
@@ -44,13 +72,13 @@ python -m venv .venv
 .venv\Scripts\activate                     # Linux/macOS: source .venv/bin/activate
 pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu126
 pip install -r requirements.txt
-python download_weights.py                 # 36 classifiers, 953 MB, SHA-256 checked
-python predict.py data/test/damaged/IMG_1521.JPG data/test/intact/IMG_1499.JPG
+python src/download_weights.py             # 36 classifiers, 953 MB, SHA-256 checked
+python src/predict.py data/test/damaged/IMG_1521.JPG data/test/intact/IMG_1499.JPG
 ```
 
 `predict.py` uses the locked main model (ViT-Tiny, 50% SDXL, seed 5113) and its validation threshold by default. Other models: `--arch resnet18 --condition real_0 --seed 5114`. The demo runs on CPU too.
 
-Reproduce every test number from the saved predictions, without models: `python analyze_test.py`. It recomputes recall and FPR per condition, the FPR split by box group and the main bootstrap interval, and checks that the interval matches `paired_bootstrap.json`.
+Reproduce every test number from the saved predictions, without models: `python src/analyze_test.py`. It recomputes recall and FPR per condition, the FPR split by box group and the main bootstrap interval, and checks that the interval matches `paired_bootstrap.json`.
 
 ## Data
 
@@ -60,7 +88,7 @@ Reproduce every test number from the saved predictions, without models: `python 
 
 ### Synthetic defects (training only)
 
-- 150 PNGs, all marked `is_synthetic=1` in `generated/sdxl/manifest.csv`, selected from 390 candidates. They use 65 train frames: 41 defects transferred to an intact box, 109 variants of an existing defect.
+- 150 PNGs, all marked `is_synthetic=1` in `data/synthetic/sdxl/manifest.csv`, selected from 390 candidates. They use 65 train frames: 41 defects transferred to an intact box, 109 variants of an existing defect.
 - Generator: [SDXL Inpainting 0.1](https://huggingface.co/diffusers/stable-diffusion-xl-1.0-inpainting-0.1), fixed revision 115134f363124c53c7d878647567d04daf26e41e. A real train defect patch sets the shape; SDXL repaints texture and edges inside a mask.
 - A text-only pilot batch was rejected: the defect shape was weak or replaced by a colour change.
 - Selection criteria: readable subtype, geometry, texture continuity, natural surrounding. Val and test data were not used for selection. Every pixel outside the mask is checked to equal the source.
@@ -86,7 +114,7 @@ Reproduce every test number from the saved predictions, without models: `python 
 | defect_type | for damaged one of dent, tear, wet_stain, crushed_corner; empty for intact |
 | box_id | physical box number; all photos of one box share it |
 
-The defect types follow the train/val definitions in data/SOURCE_ATTRIBUTION.md: an indentation, a break in the material, a moisture stain, a deformation of a corner or the adjoining edge. `python check_test_manifest.py` validates the file.
+The defect types follow the train/val definitions in data/SOURCE_ATTRIBUTION.md: an indentation, a break in the material, a moisture stain, a deformation of a corner or the adjoining edge. `python src/check_test_manifest.py` validates the file.
 
 **The label describes the visible side, not the whole box.** If a photo shows no defect, it is labeled intact, even when the box is damaged on another side. The model is thus judged on what is actually in the frame. Such a photo gets the same box_id as the damaged photos of that box.
 
@@ -123,7 +151,7 @@ No photo was removed for quality: the full set with original EXIF is shown at th
 
 **Task.** Binary classification intact / damaged of a single photo; one logit, loss `BCEWithLogitsLoss`.
 
-**Conditions** (Option B, step 2–3). The 50 real damaged and 100 intact train photos are fixed in every run. Added damaged images: 0 (real_0), 50 SDXL (sdxl_50, synthetic = 50% of the damaged class), 150 SDXL (sdxl_75, 75%), and a classical control with as many images as the better SDXL mix (flip, crop, colour jitter, copy-paste of a real defect patch; `controls.py`). Every step samples 8 intact and 8 damaged images with replacement; for a given seed the intact batches are identical in every condition. The number of steps is the same in every run.
+**Conditions** (Option B, step 2–3). The 50 real damaged and 100 intact train photos are fixed in every run. Added damaged images: 0 (real_0), 50 SDXL (sdxl_50, synthetic = 50% of the damaged class), 150 SDXL (sdxl_75, 75%), and a classical control with as many images as the better SDXL mix (flip, crop, colour jitter, copy-paste of a real defect patch; `src/controls.py`). Every step samples 8 intact and 8 damaged images with replacement; for a given seed the intact batches are identical in every condition. The number of steps is the same in every run.
 
 **Experiment 2 (main).** ResNet-18 (11.2 M parameters) and EfficientNet-B0 (4.0 M) with torchvision ImageNet weights, ViT-Tiny (5.5 M, timm `vit_tiny_patch16_224.augreg_in21k_ft_in1k`). The whole network is fine-tuned with AdamW, lr 1e-4 for the backbone and 1e-3 for the new head, weight decay 0.01, 300 steps, batch 16, input 224×224 letterboxed without stretching. Seeds 5113, 5114, 5115.
 
@@ -172,7 +200,7 @@ FPR by box group, from `fpr_by_box_group.csv`, for ViT-Tiny: 3.0% (0%) and 7.6% 
 
 ### What did not work
 
-- **Experiment 1, small CNN from scratch** (4 conv blocks, 150 steps, 160×160 squashed input): val recall 18.0 ± 12.5% (0%), 21.3 ± 3.1% (50%), 20.0 ± 10.0% (75%), 10.7 ± 2.3% (classical). The spread between seeds was larger than any difference between mixes, so the experiment could not answer the question. It was not evaluated on the test set. Weights, predictions and figures are in `results/`.
+- **Experiment 1, small CNN from scratch** (4 conv blocks, 150 steps, 160×160 squashed input): val recall 18.0 ± 12.5% (0%), 21.3 ± 3.1% (50%), 20.0 ± 10.0% (75%), 10.7 ± 2.3% (classical). The spread between seeds was larger than any difference between mixes, so the experiment could not answer the question. It was not evaluated on the test set. Weights, predictions and figures are in `results/01_small_cnn/`.
 - **75% synthetic** lowers test recall compared with 50% for every architecture.
 - **EfficientNet-B0** reaches 66–79% val recall but only 5–21% on the phone photos: the largest domain-shift loss of the three.
 - **Text-only SDXL inpainting** produced weak or wrong defects and was rejected before training.
@@ -181,19 +209,22 @@ FPR by box group, from `fpr_by_box_group.csv`, for ViT-Tiny: 3.0% (0%) and 7.6% 
 
 Hardware: NVIDIA GeForce RTX 3060, CUDA 12.6, Python 3.12.16, torch 2.7.1+cu126, timm 1.0.32 (full list in `config.json`). Experiment 2 took about 15 s (ResNet-18), 29 s (EfficientNet-B0) and 22 s (ViT-Tiny) per run, about 13 minutes for 36 runs.
 
+Commands are run from the repository root.
+
 | Result | Command |
 |---|---|
-| Experiment 2, val (36 runs, locked choices, curves) | `python arch_experiment.py --commit https://github.com/nurtikaga/parcel-defect-detection/commit/1e46a16953ec2108c585caa23dbe8a248eb8c000` |
-| Experiment 2, test (writes `test/`, runs once) | the same command with `--test test_manifest.csv` |
-| Test numbers from saved predictions | `python analyze_test.py` |
-| Experiment 1, val | `python experiment.py` or `DSSC5113_Option_B_Diffusion.ipynb` |
-| Synthetic dataset check | `python review_data.py --verify` |
-| Regenerate one synthetic image | `regenerate_one` in `review_data.py` (needs `python download_model.py` and a CUDA GPU) |
-| Figures of experiment 1 | `python figures.py --favorites g04_de_009 g01_te_053 g00_we_001 g01_cr_032` |
-| Notebooks from source | `python build_notebook.py`, `python build_notebook_pretrained.py` |
+| Test numbers from saved predictions | `python src/analyze_test.py` |
+| Inference with any saved model | `python src/predict.py <photo> --arch <arch> --condition <condition> --seed <seed>` |
+| Weights present and unchanged | `python src/download_weights.py --verify` |
+| Test manifest check | `python src/check_test_manifest.py` |
+| Synthetic dataset check | `python src/review_data.py --verify` |
+| Experiment 2, retrain on val into a new folder | `python src/arch_experiment.py --commit https://github.com/nurtikaga/parcel-defect-detection/commit/1e46a16953ec2108c585caa23dbe8a248eb8c000 --runs results/rerun` |
+| Experiment 2, test on a retrained folder | the same command with `--test test_manifest.csv` |
+| Regenerate one synthetic image | `regenerate_one` in `src/review_data.py` (needs `python src/download_model.py` and a CUDA GPU) |
+| Figures of experiment 1 | `python src/figures.py --favorites g04_de_009 g01_te_053 g00_we_001 g01_cr_032` |
 
-With the weights in place, the training command loads every run from the cache: each run's JSON stores a signature of the code, config, data and initial weights. Retraining from scratch uses the same seeds and deterministic algorithms where PyTorch provides them; some CUDA kernels are nondeterministic, so retrained numbers can differ slightly. The test step refuses to run if `test/` already exists.
+**Which code produced the results.** Experiment 1 was trained at commit 0e7423b, experiment 2 on val at commit 0625d64 and on the test at commit 52df111. Afterwards the files were moved into `data/`, `src/`, `notebooks/` and `results/`; that commit changed only paths and added a guard against overwriting saved runs. Each run's JSON stores a signature of the code, config, data and initial weights. Because the code file changed, the saved runs no longer match the current signature, and the training functions stop with an error instead of retraining over them. To reproduce training, pass a new folder with `--runs`. Retraining uses the same seeds and deterministic algorithms where PyTorch provides them; some CUDA kernels are nondeterministic, so retrained numbers can differ slightly. The test step refuses to run if `test/` already exists in the target folder.
 
 ## Experiment log
 
-`runs_pretrained/226f0e299637/experiment_log.csv` lists all 36 runs of experiment 2 (all finished with status ok) with architecture, condition, seed, steps, image counts, val recall, final train loss and time. Per-run metrics and the weight SHA-256 are in `<arch>/<condition>_<seed>.json`, per-image val predictions in `<arch>/<condition>_<seed>.csv`. `results/experiment_log.csv` lists the 12 runs of experiment 1. One draft start of experiment 2 in draft mode (without the commit URL) was interrupted before its first run finished; it produced no results and is not part of the record.
+`results/02_pretrained_226f0e299637/experiment_log.csv` lists all 36 runs of experiment 2 (all finished with status ok) with architecture, condition, seed, steps, image counts, val recall, final train loss and time. Per-run metrics and the weight SHA-256 are in `<arch>/<condition>_<seed>.json`, per-image val predictions in `<arch>/<condition>_<seed>.csv`, learning curves in `<arch>/<condition>_<seed>_curve.csv` and `_loss.csv`. `results/01_small_cnn/experiment_log.csv` lists the 12 runs of experiment 1, and `results/01_small_cnn/generation_log.csv` the SDXL candidate batches. One draft start of experiment 2 in draft mode (without the commit URL) was interrupted before its first run finished; it produced no results and is not part of the record.

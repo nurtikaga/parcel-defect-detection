@@ -34,7 +34,7 @@ def configure_formal(commit_url):
         raise ValueError("Set a public repository commit URL for the frozen test.")
     PUBLIC_TEST_COMMIT = commit_url
     tag = sha256(commit_url.encode()).hexdigest()[:12]
-    RUNS = ROOT / "formal_results" / tag
+    RUNS = ROOT / "results" / f"01_small_cnn_formal_{tag}"
     RUNS.mkdir(parents=True, exist_ok=True)
     classifier.RUNS = RUNS
     return RUNS

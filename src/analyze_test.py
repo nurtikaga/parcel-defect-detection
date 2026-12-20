@@ -1,6 +1,6 @@
 """Reproduce the reported test numbers from the saved predictions only (no models needed).
 
-    python analyze_test.py
+    python src/analyze_test.py
 
 1. Recall and FPR per architecture and condition, mean ± SD over three seeds (= test/summary.csv).
 2. FPR split into the 11 fully intact boxes and the undamaged sides of the 17 damaged boxes.
@@ -15,7 +15,7 @@ from statistics import mean, stdev
 from classifier import ROOT, SEEDS, read_csv, write_csv
 from experiment import paired_box_ci
 
-TEST = ROOT / "runs_pretrained" / "226f0e299637" / "test"
+TEST = ROOT / "results" / "02_pretrained_226f0e299637" / "test"
 
 
 def main():

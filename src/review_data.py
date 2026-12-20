@@ -14,7 +14,7 @@ from classifier import DATA, ROOT, TYPES, Example, image_rgb, read_csv, write_cs
 from inpaint import CANDIDATES, Job, generate, get_pipeline, render
 
 REVIEW = ROOT/"review"
-ACCEPTED = ROOT/"generated"/"sdxl"
+ACCEPTED = ROOT/"data"/"synthetic"/"sdxl"
 QUOTAS = {"dent":13,"tear":13,"wet_stain":12,"crushed_corner":12}
 FONT = Path("C:/Windows/Fonts/segoeuib.ttf")
 
