@@ -1,0 +1,391 @@
+candidate,defect_type,mode,status,reason
+g04_de_009,dent,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g04_de_011,dent,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g02_de_004,dent,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g02_de_001,dent,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g01_de_037,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_053,tear,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_001,tear,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_020,tear,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g00_te_001,tear,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g00_we_001,wet_stain,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_013,wet_stain,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_028,wet_stain,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_030,wet_stain,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_032,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g03_cr_007,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_055,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g00_cr_003,crushed_corner,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g00_de_002,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g00_de_005,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g00_te_002,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g00_te_004,tear,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g00_te_005,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g00_we_002,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g00_we_005,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g00_cr_002,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_de_001,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_de_005,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_de_011,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_de_013,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_de_015,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_de_019,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_de_020,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_de_025,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_de_029,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_de_035,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_de_040,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_de_043,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_de_051,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_de_055,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_002,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_004,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_005,tear,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_009,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_010,tear,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_012,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_014,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_022,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_024,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_026,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_027,tear,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_029,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_032,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_033,tear,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_036,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_038,tear,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_039,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_041,tear,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_042,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_044,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_047,tear,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_049,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_052,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_054,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_te_056,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_we_003,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_we_016,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_we_020,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_we_023,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_we_026,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_we_030,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_we_033,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_we_036,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_we_040,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_we_046,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_we_050,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_we_053,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_001,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_002,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_006,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_007,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_009,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_011,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_015,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_019,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_021,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_023,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_025,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_026,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_027,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_029,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_033,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_036,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_037,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_041,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_042,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_045,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_046,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_049,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_051,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_052,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_053,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g01_cr_056,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_de_002,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_de_005,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_de_009,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_de_010,dent,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g02_de_015,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_de_019,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_de_022,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_de_023,dent,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g02_de_025,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_de_028,dent,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g02_de_029,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_de_031,dent,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g02_de_032,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_de_034,dent,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g02_de_035,dent,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_de_037,dent,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_002,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_005,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_006,wet_stain,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_009,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_010,wet_stain,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_012,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_014,wet_stain,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_015,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_018,wet_stain,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_019,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_020,wet_stain,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_022,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_025,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_027,wet_stain,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_029,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_034,wet_stain,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_035,wet_stain,variant,accept,Visible target defect with plausible cardboard detail and context.
+g02_we_037,wet_stain,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g03_te_001,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g03_te_002,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g03_te_004,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g03_te_005,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g03_te_008,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g03_te_009,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g03_te_010,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g03_te_011,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g03_te_014,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g03_te_015,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g03_te_016,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g03_te_017,tear,variant,accept,Visible target defect with plausible cardboard detail and context.
+g03_cr_001,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g03_cr_004,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g03_cr_008,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g03_cr_015,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g03_cr_016,crushed_corner,variant,accept,Visible target defect with plausible cardboard detail and context.
+g04_de_001,dent,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g04_de_002,dent,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g04_de_004,dent,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g04_de_007,dent,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g04_de_010,dent,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g04_de_013,dent,transfer,accept,Visible target defect with plausible cardboard detail and context.
+g00_cr_001,crushed_corner,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g00_cr_004,crushed_corner,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g00_cr_005,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g00_de_001,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g00_de_003,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g00_de_004,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g00_te_003,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g00_we_003,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g00_we_004,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_003,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_004,crushed_corner,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_005,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_008,crushed_corner,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_010,crushed_corner,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_012,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_013,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_014,crushed_corner,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_016,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_017,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_018,crushed_corner,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_020,crushed_corner,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_022,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_024,crushed_corner,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_028,crushed_corner,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_030,crushed_corner,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_031,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_034,crushed_corner,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_035,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_038,crushed_corner,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_039,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_040,crushed_corner,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_043,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_044,crushed_corner,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_047,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_048,crushed_corner,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_050,crushed_corner,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_cr_054,crushed_corner,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_002,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_003,dent,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_004,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_006,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_007,dent,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_008,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_009,dent,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_010,dent,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_012,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_014,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_016,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_017,dent,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_018,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_021,dent,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_022,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_023,dent,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_024,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_026,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_027,dent,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_028,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_030,dent,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_031,dent,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_032,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_033,dent,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_034,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_036,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_038,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_039,dent,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_041,dent,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_042,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_044,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_045,dent,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_046,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_047,dent,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_048,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_049,dent,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_050,dent,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_052,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_053,dent,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_054,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_de_056,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_003,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_006,tear,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_007,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_008,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_011,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_013,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_015,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_016,tear,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_017,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_018,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_019,tear,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_021,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_023,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_025,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_028,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_030,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_031,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_034,tear,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_035,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_037,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_040,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_043,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_045,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_046,tear,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_048,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_050,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_051,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_te_055,tear,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_001,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_002,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_004,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_005,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_006,wet_stain,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_007,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_008,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_009,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_010,wet_stain,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_011,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_012,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_013,wet_stain,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_014,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_015,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_017,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_018,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_019,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_021,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_022,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_024,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_025,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_027,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_028,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_029,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_031,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_032,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_034,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_035,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_037,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_038,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_039,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_041,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_042,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_043,wet_stain,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_044,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_045,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_047,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_048,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_049,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_051,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_052,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_054,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_055,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g01_we_056,wet_stain,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_de_003,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_de_006,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_de_007,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_de_008,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_de_011,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_de_012,dent,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_de_013,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_de_014,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_de_016,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_de_017,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_de_018,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_de_020,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_de_021,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_de_024,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_de_026,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_de_027,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_de_030,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_de_033,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_de_036,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_we_001,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_we_003,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_we_004,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_we_007,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_we_008,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_we_011,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_we_016,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_we_017,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_we_021,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_we_023,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_we_024,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_we_026,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_we_031,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_we_032,wet_stain,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_we_033,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g02_we_036,wet_stain,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g03_cr_002,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g03_cr_003,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g03_cr_005,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g03_cr_006,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g03_cr_009,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g03_cr_010,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g03_cr_011,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g03_cr_012,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g03_cr_013,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g03_cr_014,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g03_cr_017,crushed_corner,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g03_te_003,tear,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g03_te_006,tear,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g03_te_007,tear,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g03_te_012,tear,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g03_te_013,tear,variant,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g04_de_003,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g04_de_005,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g04_de_006,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g04_de_008,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g04_de_012,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+g04_de_014,dent,transfer,reject,"Weak or ambiguous defect, visible generation artifact, or a less convincing variant."
+p00_cr_001,crushed_corner,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_cr_002,crushed_corner,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_cr_003,crushed_corner,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_cr_004,crushed_corner,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_cr_005,crushed_corner,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_cr_006,crushed_corner,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_de_001,dent,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_de_002,dent,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_de_003,dent,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_de_004,dent,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_de_005,dent,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_de_006,dent,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_te_001,tear,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_te_002,tear,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_te_003,tear,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_te_004,tear,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_te_005,tear,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_te_006,tear,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_we_001,wet_stain,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_we_002,wet_stain,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_we_003,wet_stain,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_we_004,wet_stain,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_we_005,wet_stain,prompt_only,reject,Prompt-only pilot was excluded before training.
+p00_we_006,wet_stain,prompt_only,reject,Prompt-only pilot was excluded before training.

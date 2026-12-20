@@ -1,0 +1,7 @@
+wave,method,candidates,approved,selected,note
+p00,Prompt only,24,0,0,Rejected before classifier training for weak or incorrect visual changes.
+g00,Reference-guided pilot,20,11,11,Screened on train images before model comparison.
+g01,Reference-guided pool,224,83,82,Screened on train images before model comparison.
+g02,Cardboard texture and reflectance preserved,74,39,35,Screened on train images before model comparison.
+g03,Additional diffusion variants,34,18,14,Screened on train images before model comparison.
+g04,Additional dent transfers,14,8,8,Screened on train images before model comparison.

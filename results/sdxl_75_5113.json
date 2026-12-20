@@ -1,0 +1,23 @@
+{
+  "condition": "sdxl_75",
+  "seed": 5113,
+  "steps": 150,
+  "n_intact": 100,
+  "n_real_damage": 50,
+  "n_extra_damage": 150,
+  "threshold": 0.8304064273834229,
+  "recall": 0.3,
+  "false_alarm": 0.05,
+  "precision": 0.75,
+  "f1": 0.42857142857142855,
+  "recall_dent": 0.3076923076923077,
+  "n_dent": 13,
+  "recall_tear": 0.23076923076923078,
+  "n_tear": 13,
+  "recall_wet_stain": 0.16666666666666666,
+  "n_wet_stain": 12,
+  "recall_crushed_corner": 0.5,
+  "n_crushed_corner": 12,
+  "signature": "a308edb6c2a6fb931a3bc8a4d5c2bd3ed8725faf6fa4905eb6bf22e24b93e884",
+  "seconds": 3.85
+}

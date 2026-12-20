@@ -1,0 +1,22 @@
+{
+  "python": "3.12.16",
+  "torch": "2.7.1+cu126",
+  "torchvision": "0.22.1+cu126",
+  "numpy": "2.5.5",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "cuda": "12.6",
+  "seeds": [
+    5113,
+    5114,
+    5115
+  ],
+  "steps": 150,
+  "batch_size": 16,
+  "image_size": 160,
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "weight_decay": 0.005,
+  "manifest_sha256": "50c5d33baa3f4a06de9eb072bd43f27e166e7ea894f2f8cee9a68450fdd65ff5",
+  "train_and_val_images_sha256": "12538275df5c05512b84b4ef9fdd0e4dec4879703ac3fbe85c0e2d41f40d7469"
+}

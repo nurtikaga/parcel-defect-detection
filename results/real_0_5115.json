@@ -1,0 +1,23 @@
+{
+  "condition": "real_0",
+  "seed": 5115,
+  "steps": 150,
+  "n_intact": 100,
+  "n_real_damage": 50,
+  "n_extra_damage": 0,
+  "threshold": 0.8141661882400513,
+  "recall": 0.28,
+  "false_alarm": 0.05,
+  "precision": 0.7368421052631579,
+  "f1": 0.4057971014492754,
+  "recall_dent": 0.6153846153846154,
+  "n_dent": 13,
+  "recall_tear": 0.15384615384615385,
+  "n_tear": 13,
+  "recall_wet_stain": 0.0,
+  "n_wet_stain": 12,
+  "recall_crushed_corner": 0.3333333333333333,
+  "n_crushed_corner": 12,
+  "signature": "18d9147b259674a70075285519697c42981a919dc66af69a704bdff8dc8e663e",
+  "seconds": 4.23
+}
