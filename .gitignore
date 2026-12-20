@@ -8,3 +8,5 @@ runs_pretrained/dev/
 # Pretrained weights are 16–45 MB each (about 1 GB in total). Publish them as a release archive;
 # every run JSON stores weights_sha256 for verification.
 runs_pretrained/**/*.pt
+# Release archive of those weights (uploaded to GitHub Releases, not committed).
+weights_*.zip
