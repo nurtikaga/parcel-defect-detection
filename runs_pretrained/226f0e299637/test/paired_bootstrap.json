@@ -1,0 +1,81 @@
+{
+  "main_arch": "vit_tiny",
+  "main_comparison": "sdxl_50 - real_0",
+  "main_result": {
+    "paired_delta_recall": 0.1352657004830918,
+    "ci_95": [
+      0.05777366255144033,
+      0.21171303656597773
+    ],
+    "num_damage_box_groups": 17,
+    "replicates": 10000
+  },
+  "all": {
+    "resnet18": {
+      "sdxl_50 - real_0": {
+        "paired_delta_recall": 0.2705314009661836,
+        "ci_95": [
+          0.12037037037037039,
+          0.4166666666666667
+        ],
+        "num_damage_box_groups": 17,
+        "replicates": 10000
+      },
+      "sdxl_50 - classical_50": {
+        "paired_delta_recall": 0.11594202898550723,
+        "ci_95": [
+          0.016453913460385956,
+          0.23914175724637665
+        ],
+        "num_damage_box_groups": 17,
+        "replicates": 10000
+      }
+    },
+    "efficientnet_b0": {
+      "sdxl_50 - real_0": {
+        "paired_delta_recall": 0.08695652173913043,
+        "ci_95": [
+          0.011111111111111105,
+          0.16666666666666666
+        ],
+        "num_damage_box_groups": 17,
+        "replicates": 10000
+      },
+      "sdxl_50 - classical_50": {
+        "paired_delta_recall": 0.09178743961352658,
+        "ci_95": [
+          0.028979260369815095,
+          0.16393442622950816
+        ],
+        "num_damage_box_groups": 17,
+        "replicates": 10000
+      }
+    },
+    "vit_tiny": {
+      "sdxl_50 - real_0": {
+        "paired_delta_recall": 0.1352657004830918,
+        "ci_95": [
+          0.05777366255144033,
+          0.21171303656597773
+        ],
+        "num_damage_box_groups": 17,
+        "replicates": 10000
+      },
+      "sdxl_50 - classical_50": {
+        "paired_delta_recall": 0.05314009661835748,
+        "ci_95": [
+          -0.036044226044226045,
+          0.13492063492063494
+        ],
+        "num_damage_box_groups": 17,
+        "replicates": 10000
+      }
+    }
+  },
+  "public_test_commit": "https://github.com/nurtikaga/parcel-defect-detection/commit/1e46a16953ec2108c585caa23dbe8a248eb8c000",
+  "test_manifest_sha256": "22d8b53facde16cef8e2d05a6b766f4282b4022444302a3fc9bbddf0ac1c15a3",
+  "test_images_sha256": "3ff93d107667fd900d6f736909118643b4c20e80c480aaa613dee596d4ac7f0d",
+  "num_photos": 127,
+  "num_damaged_photos": 69,
+  "num_damaged_boxes": 17
+}
