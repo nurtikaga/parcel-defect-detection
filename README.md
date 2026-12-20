@@ -31,7 +31,7 @@ At 75% synthetic data, recall drops below the 50% mix for all three architecture
 | Experiment log | `runs_pretrained/226f0e299637/experiment_log.csv` (36 runs), `results/experiment_log.csv` (12 runs), `results/generation_log.csv` (SDXL batches) |
 | Saved test-set predictions | `runs_pretrained/226f0e299637/test/predictions.csv` (127 photos × 36 models), `summary.csv`, `paired_bootstrap.json`, `fpr_by_box_group.csv` |
 | Own test set | `data/test/` (127 photos, original EXIF) and `test_manifest.csv` |
-| Trained weights | [GitHub release weights-226f0e299637](https://github.com/nurtikaga/parcel-defect-detection/releases/tag/weights-226f0e299637), fetched and checked by `download_weights.py`; experiment-1 weights are in `results/*.pt` |
+| Trained weights | [GitHub release weights-226f0e299637](https://github.com/nurtikaga/parcel-defect-detection/releases/tag/Trained_weights) (`weights_226f0e299637.zip`, 953 MB), fetched and checked by `download_weights.py`; experiment-1 weights are in `results/*.pt` |
 | Inference demo | `python predict.py <photo>` or the last cell of `DSSC5113_Option_B_Pretrained.ipynb` |
 | Notebooks | `DSSC5113_Option_B_Pretrained.ipynb` (experiment 2, executed, with test), `DSSC5113_Option_B_Diffusion.ipynb` (experiment 1) |
 

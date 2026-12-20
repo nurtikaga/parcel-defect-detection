@@ -17,7 +17,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 RUN = ROOT / "runs_pretrained" / "226f0e299637"
 URL = ("https://github.com/nurtikaga/parcel-defect-detection/releases/download/"
-       "weights-226f0e299637/weights_226f0e299637.zip")
+       "Trained_weights/weights_226f0e299637.zip")
 ZIP_SHA256 = "360926d7a67eec90854b2aeba8092964a8f255dd3a7644f988544588fa49ae7d"
 
 
