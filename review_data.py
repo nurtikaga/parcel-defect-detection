@@ -39,7 +39,7 @@ def metadata(prefix=None):
 def contact_sheet(rows, path, columns=4, width=300, height=208):
     surface=Image.new("RGB",(width*columns,height*((len(rows)+columns-1)//columns)+44),"#eff3f7")
     draw=ImageDraw.Draw(surface)
-    draw.text((12,11),"Diffusion · исходный участок / результат",fill="#16314f",font=font(18))
+    draw.text((12,11),"Diffusion · original patch / result",fill="#16314f",font=font(18))
     for i,row in enumerate(rows):
         x,y = width*(i%columns),44+height*(i//columns)
         orig = image_rgb(DATA / row["base_file"])

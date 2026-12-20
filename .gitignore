@@ -1,3 +1,8 @@
 __pycache__/
 review/candidates/
 review/*.jpg
+# Draft runs before the frozen test commit are not part of the record.
+runs_pretrained/dev/
+# Pretrained weights are 16–45 MB each (about 1 GB in total). Publish them as a release archive;
+# every run JSON stores weights_sha256 for verification.
+runs_pretrained/**/*.pt
